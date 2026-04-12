@@ -1,24 +1,14 @@
 {
-  "name": "elevator-pitch-slide-deck",
+  "name": "slide-ai",
   "private": true,
-  "version": "0.0.0",
-  "type": "module",
+  "version": "1.0.0",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
-  },
-  "dependencies": {
-    "react": "^19.2.3",
-    "react-dom": "^19.2.3",
-    "lucide-react": "^0.562.0",
-    "@google/genai": "^1.37.0",
-    "pptxgenjs": "^3.12.0"
+    "dev": "concurrently -n server,client -c blue,green \"bun run --watch server/src/index.ts\" \"npm run dev --prefix client\"",
+    "build": "cd client && npm run build",
+    "start": "cd server && bun run src/index.ts",
+    "install:all": "cd server && bun install && cd ../client && npm install"
   },
   "devDependencies": {
-    "@types/node": "^22.14.0",
-    "@vitejs/plugin-react": "^5.0.0",
-    "typescript": "~5.8.2",
-    "vite": "^6.2.0"
+    "concurrently": "^9.1.0"
   }
 }
